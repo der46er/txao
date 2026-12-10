@@ -1,9 +1,0 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="54" android:pivotY="54">
-    <!-- Themed-icon version: only alpha matters, the system tints it. -->
-    <path android:pathData="M54,22L80,32V54C80,69 68,79 54,86C40,79 28,69 28,54V32zM35.2,46A3.8,3.8 0 1 0 42.8,46A3.8,3.8 0 1 0 35.2,46zM45.2,46A3.8,3.8 0 1 0 52.8,46A3.8,3.8 0 1 0 45.2,46zM55.2,46A3.8,3.8 0 1 0 62.8,46A3.8,3.8 0 1 0 55.2,46zM65.2,46A3.8,3.8 0 1 0 72.8,46A3.8,3.8 0 1 0 65.2,46zM53,72A15,15 0 1 0 83,72A15,15 0 1 0 53,72z" android:fillType="evenOdd" android:fillColor="#FFFFFFFF" />
-    <path android:pathData="M57,72A11,11 0 1 0 79,72A11,11 0 1 0 57,72zM67,64H69V71H75V73H67z" android:fillType="evenOdd" android:fillColor="#FFFFFFFF" />
-    </group>
-</vector>
