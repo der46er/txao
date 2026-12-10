@@ -1,0 +1,164 @@
+@font-face {
+  font-family: Orbitron;
+  src: url(fonts/orbitron-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark light;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 80px;
+  --r-btn: 14px;
+  --display: Orbitron, "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* dark first: the TXAO apps are dark with an orange accent */
+  --bg: oklch(0.18 0.008 260);
+  --text: oklch(0.95 0.004 260);
+  --muted: oklch(0.76 0.01 260);
+  --line: oklch(1 0 0 / .14);
+  --accent: oklch(0.79 0.165 65);
+  --on-accent: oklch(0.2 0.02 65);
+  --accent-hover: oklch(0.85 0.15 70);
+  --accent-line: var(--accent);
+  --stripe-gap: oklch(0.18 0.008 260);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: oklch(0.985 0.003 260);
+    --text: oklch(0.2 0.01 260);
+    --muted: oklch(0.43 0.012 260);
+    --line: oklch(0 0 0 / .14);
+    --accent: oklch(0.76 0.16 65);
+    --on-accent: oklch(0.2 0.02 65);
+    --accent-hover: oklch(0.7 0.16 60);
+    --accent-line: oklch(0.58 0.15 55);
+    --stripe-gap: oklch(0.985 0.003 260);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+
+header, main, footer {
+  width: min(100% - var(--sp-5) * 2, 64rem);
+  margin-inline: auto;
+}
+
+header { padding-block: var(--sp-5); }
+
+.mark {
+  font: 700 1.25rem/1 var(--display);
+  letter-spacing: .12em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+main {
+  align-self: center;
+  padding-block: var(--sp-7);
+}
+
+h1 {
+  margin: 0 0 var(--sp-5);
+  font: 700 clamp(1.9rem, 8.4vw, 5.75rem)/1.05 var(--display);
+  letter-spacing: .01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 0 0 var(--sp-6);
+  color: var(--muted);
+  font-size: 1.1875rem;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-btn);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .15s ease-out, transform .1s ease-out;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: translateY(1px) scale(.98); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .28em;
+}
+.link:hover { text-decoration-thickness: 4px; }
+
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* hazard tape: flat stripes, fading out to the right with a mask (checklist C6) */
+.tape {
+  height: 12px;
+  margin-top: var(--sp-8);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, var(--stripe-gap) 12px 24px);
+  -webkit-mask-image: linear-gradient(to right, #000 15%, transparent);
+  mask-image: linear-gradient(to right, #000 15%, transparent);
+}
+
+footer {
+  padding-block: var(--sp-5);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: .9375rem;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+footer a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .28em; }
+
+/* legal page */
+.legal h1 { font-size: clamp(1.6rem, 6vw, 3rem); }
+.legal h2 { margin: var(--sp-6) 0 var(--sp-2); font-size: 1.125rem; }
+.legal p { max-width: 40rem; margin: 0 0 var(--sp-3); color: var(--muted); text-wrap: pretty; }
+.legal a { color: var(--text); text-decoration-color: var(--accent-line); text-underline-offset: .2em; }
+.back { display: inline-block; margin-top: var(--sp-6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .btn:active { transform: none; }
+}
